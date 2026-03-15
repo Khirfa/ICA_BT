@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alliance Tracker Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container-custom">
+    <div class="nav-container">
+        <div class="nav-pills-custom">
+            <div class="nav-link active" onclick="switchTab('input', this)">Input Data</div>
+            <div class="nav-link" onclick="switchTab('view', this)">Cek Data</div>
+        </div>
+    </div>
+
+    <div id="input" class="section active">
+        <div class="glass-card">
+            <div class="section-title">✨ Form Input Player</div>
+            <form id="trackerForm">
+                <div class="grid-2">
+                    <div class="form-group"><label class="hero-class-label">State</label><div class="input-box-clean"><input type="text" id="state" class="form-control" inputmode="numeric" pattern="[0-9]*" placeholder="2924" required></div></div>
+                    <div class="form-group"><label class="hero-class-label">Aliansi</label><div class="input-box-clean"><input type="text" id="alliance" class="form-control" maxlength="3" placeholder="WIN" required></div></div>
+                </div>
+
+                <div id="accessCodeGroup" style="display: none; animation: fadeIn 0.4s ease; margin-bottom: 20px;">
+                    <div class="alert-box">
+                        🔒 <strong>Akses Diperlukan:</strong> Aliansi ini sudah terdaftar. Masukkan Kode Edit untuk memverifikasi bahwa Anda adalah Admin.
+                    </div>
+                    <div class="form-group">
+                        <label class="hero-class-label">Kode Admin (Code Edit)</label>
+                        <div class="input-box-clean"><input type="text" id="accessCode" class="form-control" placeholder="Contoh: E-123-ONE-ABCD"></div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group"><label class="hero-class-label">UID Pemain</label><div class="input-box-clean"><input type="text" id="uid" class="form-control" inputmode="numeric" pattern="[0-9]*" placeholder="23948123" required></div></div>
+                    <div class="form-group"><label class="hero-class-label">Nickname</label><div class="input-box-clean"><input type="text" id="nickname" class="form-control" placeholder="Khirfa" required></div></div>
+                </div>
+                
+                <div class="section-title" style="margin-top: 25px;">⚔️ Catat Kerusakan</div>
+                
+                <div id="damage-container"></div>
+
+                <button type="button" class="btn-add-row" onclick="addDamageField()">+ Tambah Tanggal Lain</button>
+
+                <div class="form-group">
+                    <label class="hero-class-label">Catatan Opsional</label>
+                    <div class="input-box-clean"><input type="text" id="notes" class="form-control" placeholder="Tulis sesuatu..."></div>
+                </div>
+
+                <button type="submit" class="btn-update mt-3">Simpan Data</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="view" class="section">
+        <div class="glass-card">
+            <div class="section-title">🔍 Pencarian Data</div>
+            <div class="grid-2">
+                <div class="form-group"><label class="hero-class-label">Cek Personal (UID)</label><div class="search-box-clean"><input type="text" id="searchUid" class="form-control" inputmode="numeric" pattern="[0-9]*" placeholder="Masukkan UID..."></div></div>
+                <div class="form-group"><label class="hero-class-label">Cek Aliansi (Kode)</label><div class="search-box-clean"><input type="text" id="searchCode" class="form-control" placeholder="Kode View/Edit..."></div></div>
+            </div>
+            <button class="btn-update" style="padding: 12px;" onclick="fetchData()">Tampilkan Data</button>
+        </div>
+
+        <div class="glass-card" style="padding: 10px;">
+            
+            <div id="tableControl" style="display: none; margin-bottom: 15px; padding: 0 10px; margin-top: 10px;">
+                <div class="search-box-clean" style="border-color: var(--primary);">
+                    <span style="padding-left: 15px; color: #a0aec0;">🔎</span>
+                    <input type="text" id="filterTable" class="form-control" placeholder="Cari nama atau UID pemain secara cepat..." oninput="handleSearchFilter()">
+                </div>
+            </div>
+
+            <div class="table-responsive">
+    <div id="emptyState" class="empty-state">
+        <div class="empty-icon">📊</div>
+        <p>Belum ada data yang dimuat</p>
+        <small>Silakan masukkan UID atau Kode Aliansi di atas, lalu tekan tombol <b>Tampilkan Data</b></small>
+    </div>
+    <div id="tableContent" style="display: none;">
+        <table id="dataTable">
+            <thead></thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+</div>
+<div id="infinite-scroll-trigger" style="height: 20px; margin-bottom: 20px;"></div>
+<div id="loading-spinner" style="display: none; text-align: center; padding: 10px; font-size: 0.8rem; color: #a0aec0;">
+    ⌛ Memuat lebih banyak pemain...
+</div>
+        </div>
+    </div>
+</div>
+<div id="copyToast" class="copy-toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
